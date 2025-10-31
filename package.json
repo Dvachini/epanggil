@@ -1,0 +1,27 @@
+{
+  "name": "epanggil",
+  "scripts": {
+    "install-client": "cd client && bun install",
+    "install-server": "bun install",
+    "client": "cd client && bun run dev",
+    "dev-server": "bun --watch run server.js",
+    "dev": "conc \"bun run server\" \"bun run client\"",
+    "build-client": "cd client && bun run build",
+    "start": "NODE_ENV=production bun server.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "concurrently": "^9.2.1",
+    "cors": "^2.8.5",
+    "express": "^5.1.0"
+  },
+  "module": "index.js",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
