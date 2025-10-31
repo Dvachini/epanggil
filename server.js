@@ -7,6 +7,8 @@ const PORT = process.env.PORT || 5000;
 
 app.use(compression());
 
+app.use(express.static(path.join(process.cwd(), 'dist')));
+
 app.use('/', (req, res, next) => {
   if (req.method !== 'GET') return next();
   res.sendFile(path.join(process.cwd(), 'dist', 'index.html'));
