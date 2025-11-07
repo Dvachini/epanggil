@@ -1,11 +1,14 @@
 import express from 'express';
+import helmet from 'helmet';
 import compression from 'compression';
 import path from 'path';
+import mongoose from 'mongoose';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
 app.use(compression());
+app.use(helmet());
 
 app.use(express.static(path.join(process.cwd(), 'dist')));
 
@@ -15,12 +18,15 @@ app.use('/', (req, res, next) => {
 });
 
 try {
-  app.listen(PORT, () => {
-    console.log(
-      `app is running on port ${PORT} | Deploy mode: ${
-        process.env.NODE_ENV ? process.env.NODE_ENV : 'production'
-      }`
-    );
+  await mongoose.connect(process.env.MONGO_URI).then(() => {
+    console.log(`[app] Connected to MongoDB`);
+    app.listen(PORT, () => {
+      console.log(
+        `[app] epanggil is running on port ${PORT} | Deploy mode: ${
+          process.env.NODE_ENV ? process.env.NODE_ENV : 'production'
+        }`
+      );
+    });
   });
 } catch (error) {
   logger.error(`[app] Error: ${error.message}`);
